@@ -226,7 +226,7 @@ defmodule ConCache do
   Emits `[:con_cache, :stats, :hit]` telemetry event if the item is found, 
   and `[:con_cache, :stats, :miss]` otherwise.
   """
-  @spec get(t, key) :: value
+  @spec get(t, key) :: value | nil
   def get(cache_id, key) do
     case Operations.fetch(Owner.cache(cache_id), key) do
       :error -> nil
