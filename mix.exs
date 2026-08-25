@@ -25,7 +25,7 @@ defmodule ConCache.Mixfile do
 
   defp deps do
     [
-      {:ex_doc, ">= 0.0.0", only: :dev, runtime: false},
+      {:ex_doc, ">= 0.40.3", only: :dev, runtime: false},
       {:dialyxir, "~> 1.0", only: :dev, runtime: false},
       {:telemetry, "~> 1.0"}
     ]
@@ -53,7 +53,7 @@ defmodule ConCache.Mixfile do
       main: "readme",
       source_url: @source_url,
       source_ref: @version,
-      formatters: ["html"]
+      formatters: ["html", "markdown"]
     ]
   end
 end
