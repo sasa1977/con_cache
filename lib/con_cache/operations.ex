@@ -85,7 +85,12 @@ defmodule ConCache.Operations do
     end)
   end
 
-  def dirty_insert_new(%ConCache{ets: ets, owner_pid: owner_pid, ttl: ttl} = cache, key, value) do
+  def dirty_insert_new(cache, key, %ConCache.Item{ttl: ttl, value: value}),
+    do: perform_insert_new(cache, key, value, ttl)
+
+  def dirty_insert_new(cache, key, value), do: perform_insert_new(cache, key, value, cache.ttl)
+
+  defp perform_insert_new(%ConCache{ets: ets, owner_pid: owner_pid} = cache, key, value, ttl) do
     if :ets.insert_new(ets, {key, value}) do
       set_ttl(cache, key, ttl)
       invoke_callback(cache, {:update, owner_pid, key, value})
