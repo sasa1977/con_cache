@@ -77,6 +77,12 @@ defmodule ConCacheTest do
     assert ConCache.get(cache, :b) == 2
   end
 
+  test "insert_new with ConCache.Item unwraps the value" do
+    {:ok, cache} = start_cache()
+    assert ConCache.insert_new(cache, :b, %ConCache.Item{value: 2, ttl: 20}) == :ok
+    assert ConCache.get(cache, :b) == 2
+  end
+
   test "insert_new after multiple put on bag" do
     {:ok, cache} = start_cache(ets_options: [:bag])
     ConCache.put(cache, :a, 1)
